@@ -1,0 +1,11 @@
+cargo fmt: error
+STDOUT:
+
+STDERR:
+FileNotFoundError(2, 'No such file or directory')
+
+cargo test: error
+STDOUT:
+
+STDERR:
+FileNotFoundError(2, 'No such file or directory')
