@@ -15,10 +15,8 @@ impl AutomationsResource {
     }
 
     pub async fn track(&self, input: AutomationTrackRequest) -> Result<AutomationEvent, Error> {
-        let response: ResourceResponse<AutomationEvent> = self
-            .http
-            .post("/api/automations/events", &input)
-            .await?;
+        let response: ResourceResponse<AutomationEvent> =
+            self.http.post("/api/automations/events", &input).await?;
 
         Ok(response.data)
     }

@@ -53,7 +53,9 @@ impl HttpClient {
         T: DeserializeOwned,
         B: Serialize + ?Sized,
     {
-        let request = self.apply_headers(self.client.post(self.url(path))).json(body);
+        let request = self
+            .apply_headers(self.client.post(self.url(path)))
+            .json(body);
         self.send(request).await
     }
 
@@ -62,7 +64,9 @@ impl HttpClient {
         T: DeserializeOwned,
         B: Serialize + ?Sized,
     {
-        let request = self.apply_headers(self.client.patch(self.url(path))).json(body);
+        let request = self
+            .apply_headers(self.client.patch(self.url(path)))
+            .json(body);
         self.send(request).await
     }
 

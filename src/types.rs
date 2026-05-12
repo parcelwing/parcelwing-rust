@@ -141,12 +141,29 @@ pub struct ContactUpdateRequest {
 }
 
 impl ContactUpdateRequest {
-    pub fn new() -> Self { Self::default() }
-    pub fn email(mut self, value: impl Into<String>) -> Self { self.email = Some(value.into()); self }
-    pub fn first_name(mut self, value: impl Into<String>) -> Self { self.first_name = Some(value.into()); self }
-    pub fn last_name(mut self, value: impl Into<String>) -> Self { self.last_name = Some(value.into()); self }
-    pub fn external_id(mut self, value: impl Into<String>) -> Self { self.external_id = Some(value.into()); self }
-    pub fn status(mut self, value: ContactStatus) -> Self { self.status = Some(value); self }
+    pub fn new() -> Self {
+        Self::default()
+    }
+    pub fn email(mut self, value: impl Into<String>) -> Self {
+        self.email = Some(value.into());
+        self
+    }
+    pub fn first_name(mut self, value: impl Into<String>) -> Self {
+        self.first_name = Some(value.into());
+        self
+    }
+    pub fn last_name(mut self, value: impl Into<String>) -> Self {
+        self.last_name = Some(value.into());
+        self
+    }
+    pub fn external_id(mut self, value: impl Into<String>) -> Self {
+        self.external_id = Some(value.into());
+        self
+    }
+    pub fn status(mut self, value: ContactStatus) -> Self {
+        self.status = Some(value);
+        self
+    }
 }
 
 #[derive(Clone, Debug, Default)]
@@ -161,27 +178,72 @@ pub struct ContactListParams {
 }
 
 #[derive(Clone, Debug)]
-pub enum ContactSortBy { CreatedAt, UpdatedAt, Email, FirstName, LastName }
+pub enum ContactSortBy {
+    CreatedAt,
+    UpdatedAt,
+    Email,
+    FirstName,
+    LastName,
+}
 
 #[derive(Clone, Debug)]
-pub enum SortOrder { Asc, Desc }
+pub enum SortOrder {
+    Asc,
+    Desc,
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct BatchCreateContactsResult { pub object: String, pub data: BatchCreateContactsData }
+pub struct BatchCreateContactsResult {
+    pub object: String,
+    pub data: BatchCreateContactsData,
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct BatchCreateContactsData { pub created: Vec<Contact>, pub failed: Vec<BatchCreateContactFailure> }
+pub struct BatchCreateContactsData {
+    pub created: Vec<Contact>,
+    pub failed: Vec<BatchCreateContactFailure>,
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct BatchCreateContactFailure { pub email: String, pub error: String, pub code: String }
+pub struct BatchCreateContactFailure {
+    pub email: String,
+    pub error: String,
+    pub code: String,
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum SegmentFilterField { Email, FirstName, LastName, FullName, Status, Source, ExternalId, CreatedAt, UpdatedAt, SubscribedAt, UnsubscribedAt, Attribute }
+pub enum SegmentFilterField {
+    Email,
+    FirstName,
+    LastName,
+    FullName,
+    Status,
+    Source,
+    ExternalId,
+    CreatedAt,
+    UpdatedAt,
+    SubscribedAt,
+    UnsubscribedAt,
+    Attribute,
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum SegmentFilterOperator { Equals, NotEquals, Contains, NotContains, StartsWith, EndsWith, IsEmpty, IsNotEmpty, Before, After, OnOrBefore, OnOrAfter }
+pub enum SegmentFilterOperator {
+    Equals,
+    NotEquals,
+    Contains,
+    NotContains,
+    StartsWith,
+    EndsWith,
+    IsEmpty,
+    IsNotEmpty,
+    Before,
+    After,
+    OnOrBefore,
+    OnOrAfter,
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SegmentFilterCondition {
@@ -196,11 +258,18 @@ pub struct SegmentFilterCondition {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct SegmentFilterCriteria { pub version: u8, pub r#match: SegmentFilterMatch, pub conditions: Vec<SegmentFilterCondition> }
+pub struct SegmentFilterCriteria {
+    pub version: u8,
+    pub r#match: SegmentFilterMatch,
+    pub conditions: Vec<SegmentFilterCondition>,
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum SegmentFilterMatch { All, Any }
+pub enum SegmentFilterMatch {
+    All,
+    Any,
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Segment {
@@ -229,9 +298,20 @@ pub struct SegmentCreateRequest {
 }
 
 impl SegmentCreateRequest {
-    pub fn new(name: impl Into<String>) -> Self { Self { name: name.into(), ..Default::default() } }
-    pub fn description(mut self, value: impl Into<String>) -> Self { self.description = Some(value.into()); self }
-    pub fn active(mut self, value: bool) -> Self { self.is_active = Some(value); self }
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            ..Default::default()
+        }
+    }
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
+        self
+    }
+    pub fn active(mut self, value: bool) -> Self {
+        self.is_active = Some(value);
+        self
+    }
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -247,25 +327,54 @@ pub struct SegmentUpdateRequest {
 }
 
 impl SegmentUpdateRequest {
-    pub fn new() -> Self { Self::default() }
-    pub fn name(mut self, value: impl Into<String>) -> Self { self.name = Some(value.into()); self }
-    pub fn description(mut self, value: impl Into<String>) -> Self { self.description = Some(value.into()); self }
-    pub fn active(mut self, value: bool) -> Self { self.is_active = Some(value); self }
+    pub fn new() -> Self {
+        Self::default()
+    }
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
+        self
+    }
+    pub fn active(mut self, value: bool) -> Self {
+        self.is_active = Some(value);
+        self
+    }
 }
 
 #[derive(Clone, Debug, Default)]
-pub struct SegmentListParams { pub page: Option<u32>, pub limit: Option<u32>, pub search: Option<String>, pub active: Option<bool>, pub include_counts: Option<bool>, pub sort_by: Option<SegmentSortBy>, pub sort_order: Option<SortOrder> }
+pub struct SegmentListParams {
+    pub page: Option<u32>,
+    pub limit: Option<u32>,
+    pub search: Option<String>,
+    pub active: Option<bool>,
+    pub include_counts: Option<bool>,
+    pub sort_by: Option<SegmentSortBy>,
+    pub sort_order: Option<SortOrder>,
+}
 
 #[derive(Clone, Debug)]
-pub enum SegmentSortBy { CreatedAt, UpdatedAt, Name }
+pub enum SegmentSortBy {
+    CreatedAt,
+    UpdatedAt,
+    Name,
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
-pub enum TopicDefaultSubscription { OptIn, OptOut }
+pub enum TopicDefaultSubscription {
+    OptIn,
+    OptOut,
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
-pub enum TopicVisibility { Public, Private }
+pub enum TopicVisibility {
+    Public,
+    Private,
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Topic {
@@ -297,11 +406,28 @@ pub struct TopicCreateRequest {
 }
 
 impl TopicCreateRequest {
-    pub fn new(name: impl Into<String>) -> Self { Self { name: name.into(), ..Default::default() } }
-    pub fn description(mut self, value: impl Into<String>) -> Self { self.description = Some(value.into()); self }
-    pub fn default_subscription(mut self, value: TopicDefaultSubscription) -> Self { self.default_subscription = Some(value); self }
-    pub fn visibility(mut self, value: TopicVisibility) -> Self { self.visibility = Some(value); self }
-    pub fn active(mut self, value: bool) -> Self { self.is_active = Some(value); self }
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            ..Default::default()
+        }
+    }
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
+        self
+    }
+    pub fn default_subscription(mut self, value: TopicDefaultSubscription) -> Self {
+        self.default_subscription = Some(value);
+        self
+    }
+    pub fn visibility(mut self, value: TopicVisibility) -> Self {
+        self.visibility = Some(value);
+        self
+    }
+    pub fn active(mut self, value: bool) -> Self {
+        self.is_active = Some(value);
+        self
+    }
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -317,18 +443,44 @@ pub struct TopicUpdateRequest {
 }
 
 impl TopicUpdateRequest {
-    pub fn new() -> Self { Self::default() }
-    pub fn name(mut self, value: impl Into<String>) -> Self { self.name = Some(value.into()); self }
-    pub fn description(mut self, value: impl Into<String>) -> Self { self.description = Some(value.into()); self }
-    pub fn visibility(mut self, value: TopicVisibility) -> Self { self.visibility = Some(value); self }
-    pub fn active(mut self, value: bool) -> Self { self.is_active = Some(value); self }
+    pub fn new() -> Self {
+        Self::default()
+    }
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
+        self
+    }
+    pub fn visibility(mut self, value: TopicVisibility) -> Self {
+        self.visibility = Some(value);
+        self
+    }
+    pub fn active(mut self, value: bool) -> Self {
+        self.is_active = Some(value);
+        self
+    }
 }
 
 #[derive(Clone, Debug, Default)]
-pub struct TopicListParams { pub page: Option<u32>, pub limit: Option<u32>, pub search: Option<String>, pub active: Option<bool>, pub visibility: Option<TopicVisibility>, pub sort_by: Option<TopicSortBy>, pub sort_order: Option<SortOrder> }
+pub struct TopicListParams {
+    pub page: Option<u32>,
+    pub limit: Option<u32>,
+    pub search: Option<String>,
+    pub active: Option<bool>,
+    pub visibility: Option<TopicVisibility>,
+    pub sort_by: Option<TopicSortBy>,
+    pub sort_order: Option<SortOrder>,
+}
 
 #[derive(Clone, Debug)]
-pub enum TopicSortBy { CreatedAt, UpdatedAt, Name }
+pub enum TopicSortBy {
+    CreatedAt,
+    UpdatedAt,
+    Name,
+}
 
 #[derive(Clone, Debug, Serialize)]
 pub struct EmailSendRequest {
@@ -354,28 +506,91 @@ pub struct EmailSendRequest {
 
 impl EmailSendRequest {
     pub fn new(from: impl Into<String>, to: impl Into<EmailRecipients>) -> Self {
-        Self { from: from.into(), to: to.into(), subject: None, text: None, html: None, reply_to: None, tags: None, template_id: None, template_alias: None, template_params: None }
+        Self {
+            from: from.into(),
+            to: to.into(),
+            subject: None,
+            text: None,
+            html: None,
+            reply_to: None,
+            tags: None,
+            template_id: None,
+            template_alias: None,
+            template_params: None,
+        }
     }
-    pub fn subject(mut self, value: impl Into<String>) -> Self { self.subject = Some(value.into()); self }
-    pub fn text(mut self, value: impl Into<String>) -> Self { self.text = Some(value.into()); self }
-    pub fn html(mut self, value: impl Into<String>) -> Self { self.html = Some(value.into()); self }
-    pub fn reply_to(mut self, value: impl Into<String>) -> Self { self.reply_to = Some(value.into()); self }
-    pub fn tag(mut self, key: impl Into<String>, value: impl Into<String>) -> Self { self.tags.get_or_insert_with(HashMap::new).insert(key.into(), value.into()); self }
-    pub fn template_id(mut self, value: impl Into<String>) -> Self { self.template_id = Some(value.into()); self }
-    pub fn template_alias(mut self, value: impl Into<String>) -> Self { self.template_alias = Some(value.into()); self }
-    pub fn template_param(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self { self.template_params.get_or_insert_with(HashMap::new).insert(key.into(), value.into()); self }
+    pub fn subject(mut self, value: impl Into<String>) -> Self {
+        self.subject = Some(value.into());
+        self
+    }
+    pub fn text(mut self, value: impl Into<String>) -> Self {
+        self.text = Some(value.into());
+        self
+    }
+    pub fn html(mut self, value: impl Into<String>) -> Self {
+        self.html = Some(value.into());
+        self
+    }
+    pub fn reply_to(mut self, value: impl Into<String>) -> Self {
+        self.reply_to = Some(value.into());
+        self
+    }
+    pub fn tag(mut self, key: impl Into<String>, value: impl Into<String>) -> Self {
+        self.tags
+            .get_or_insert_with(HashMap::new)
+            .insert(key.into(), value.into());
+        self
+    }
+    pub fn template_id(mut self, value: impl Into<String>) -> Self {
+        self.template_id = Some(value.into());
+        self
+    }
+    pub fn template_alias(mut self, value: impl Into<String>) -> Self {
+        self.template_alias = Some(value.into());
+        self
+    }
+    pub fn template_param(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.template_params
+            .get_or_insert_with(HashMap::new)
+            .insert(key.into(), value.into());
+        self
+    }
 }
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(untagged)]
-pub enum EmailRecipients { Single(String), Multiple(Vec<String>) }
-impl From<String> for EmailRecipients { fn from(value: String) -> Self { Self::Single(value) } }
-impl From<&str> for EmailRecipients { fn from(value: &str) -> Self { Self::Single(value.to_string()) } }
-impl From<Vec<String>> for EmailRecipients { fn from(value: Vec<String>) -> Self { Self::Multiple(value) } }
-impl From<Vec<&str>> for EmailRecipients { fn from(value: Vec<&str>) -> Self { Self::Multiple(value.into_iter().map(str::to_string).collect()) } }
+pub enum EmailRecipients {
+    Single(String),
+    Multiple(Vec<String>),
+}
+impl From<String> for EmailRecipients {
+    fn from(value: String) -> Self {
+        Self::Single(value)
+    }
+}
+impl From<&str> for EmailRecipients {
+    fn from(value: &str) -> Self {
+        Self::Single(value.to_string())
+    }
+}
+impl From<Vec<String>> for EmailRecipients {
+    fn from(value: Vec<String>) -> Self {
+        Self::Multiple(value)
+    }
+}
+impl From<Vec<&str>> for EmailRecipients {
+    fn from(value: Vec<&str>) -> Self {
+        Self::Multiple(value.into_iter().map(str::to_string).collect())
+    }
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct QueuedEmail { pub object: String, pub id: String, pub to: String, pub status: String }
+pub struct QueuedEmail {
+    pub object: String,
+    pub id: String,
+    pub to: String,
+    pub status: String,
+}
 
 #[derive(Clone, Debug, Serialize)]
 pub struct AutomationTrackRequest {
@@ -389,16 +604,63 @@ pub struct AutomationTrackRequest {
 }
 
 impl AutomationTrackRequest {
-    pub fn new(event_name: impl Into<String>) -> Self { Self { event_name: event_name.into(), contact_id: None, payload: None, event_id: None } }
-    pub fn contact_id(mut self, value: impl Into<String>) -> Self { self.contact_id = Some(value.into()); self }
-    pub fn event_id(mut self, value: impl Into<String>) -> Self { self.event_id = Some(value.into()); self }
-    pub fn payload(mut self, value: JsonObject) -> Self { self.payload = Some(value); self }
+    pub fn new(event_name: impl Into<String>) -> Self {
+        Self {
+            event_name: event_name.into(),
+            contact_id: None,
+            payload: None,
+            event_id: None,
+        }
+    }
+    pub fn contact_id(mut self, value: impl Into<String>) -> Self {
+        self.contact_id = Some(value.into());
+        self
+    }
+    pub fn event_id(mut self, value: impl Into<String>) -> Self {
+        self.event_id = Some(value.into());
+        self
+    }
+    pub fn payload(mut self, value: JsonObject) -> Self {
+        self.payload = Some(value);
+        self
+    }
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct AutomationEvent { pub object: String, pub event_id: String, pub event_name: String, pub contact_id: Option<String>, pub queued_runs: u32 }
+pub struct AutomationEvent {
+    pub object: String,
+    pub event_id: String,
+    pub event_name: String,
+    pub contact_id: Option<String>,
+    pub queued_runs: u32,
+}
 
-pub(crate) fn sort_order_to_string(value: &SortOrder) -> &'static str { match value { SortOrder::Asc => "asc", SortOrder::Desc => "desc" } }
-pub(crate) fn contact_sort_by_to_string(value: &ContactSortBy) -> &'static str { match value { ContactSortBy::CreatedAt => "created_at", ContactSortBy::UpdatedAt => "updated_at", ContactSortBy::Email => "email", ContactSortBy::FirstName => "first_name", ContactSortBy::LastName => "last_name" } }
-pub(crate) fn segment_sort_by_to_string(value: &SegmentSortBy) -> &'static str { match value { SegmentSortBy::CreatedAt => "created_at", SegmentSortBy::UpdatedAt => "updated_at", SegmentSortBy::Name => "name" } }
-pub(crate) fn topic_sort_by_to_string(value: &TopicSortBy) -> &'static str { match value { TopicSortBy::CreatedAt => "created_at", TopicSortBy::UpdatedAt => "updated_at", TopicSortBy::Name => "name" } }
+pub(crate) fn sort_order_to_string(value: &SortOrder) -> &'static str {
+    match value {
+        SortOrder::Asc => "asc",
+        SortOrder::Desc => "desc",
+    }
+}
+pub(crate) fn contact_sort_by_to_string(value: &ContactSortBy) -> &'static str {
+    match value {
+        ContactSortBy::CreatedAt => "created_at",
+        ContactSortBy::UpdatedAt => "updated_at",
+        ContactSortBy::Email => "email",
+        ContactSortBy::FirstName => "first_name",
+        ContactSortBy::LastName => "last_name",
+    }
+}
+pub(crate) fn segment_sort_by_to_string(value: &SegmentSortBy) -> &'static str {
+    match value {
+        SegmentSortBy::CreatedAt => "created_at",
+        SegmentSortBy::UpdatedAt => "updated_at",
+        SegmentSortBy::Name => "name",
+    }
+}
+pub(crate) fn topic_sort_by_to_string(value: &TopicSortBy) -> &'static str {
+    match value {
+        TopicSortBy::CreatedAt => "created_at",
+        TopicSortBy::UpdatedAt => "updated_at",
+        TopicSortBy::Name => "name",
+    }
+}

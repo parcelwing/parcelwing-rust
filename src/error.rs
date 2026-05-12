@@ -49,7 +49,7 @@ fn default_api_error_type() -> ErrorType {
 /// Error returned by this SDK.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("Parcel Wing API error: {0}")]
+    #[error("Parcel Wing API error: {}", .0.message)]
     Api(Box<ApiError>),
 
     #[error("Parcel Wing SDK configuration error: {0}")]

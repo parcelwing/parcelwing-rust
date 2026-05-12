@@ -73,17 +73,3 @@ cargo test
 cargo fmt
 cargo clippy --all-targets --all-features
 ```
-
-## Publishing
-
-This crate is intended to be published to crates.io as:
-
-```bash
-cargo publish
-```
-
-Once published, users can install it with:
-
-```toml
-parcelwing = "0.1"
-```
